@@ -8,7 +8,7 @@ def format_amex_message(card_number, bin_info):
     
     cc = card_number.strip()
     exp_month = str(random.randint(1, 12)).zfill(2)
-    exp_year = str(random.randint(25, 29))
+    exp_year = str(random.randint(2026, 2032))
     cvv = ''.join([str(random.randint(0, 9)) for _ in range(4)])
 
     main_card = f"{cc}|{exp_month}|{exp_year}|{cvv}"
