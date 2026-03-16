@@ -6,7 +6,6 @@ from formatter import format_amex_message
 
 def main():
     print("🚀 Bot encendido")
-    
     seen_cards = set()
     
     try:
@@ -18,11 +17,17 @@ def main():
                 seen_cards.add(card_number)
                 
                 bin_info = fetch_bin_info(card_number)
+                
                 if not bin_info:
+                    print(f"❌ BIN no encontrado: {card_number[:6]}")
                     continue
                     
-                if "american express" not in bin_info['scheme'].lower():
+                scheme = bin_info.get('scheme', '').lower()
+                if "american" not in scheme and "amex" not in scheme:
+                    print(f"⏩ Saltando esquema: {scheme}")
                     continue
+                
+                print(f"✅ ¡Amex encontrada! Enviando...")
                     
                 message = format_amex_message(card_number, bin_info)
                 if not message:
@@ -31,18 +36,18 @@ def main():
                 keyboard = create_keyboard()
                 send_to_channel(message, keyboard)
                 
+                # Espera 30 segundos antes de buscar la siguiente
                 time.sleep(30)
                 
             except KeyboardInterrupt:
                 break
             except Exception as e:
-                print(f"⚠️ Error: {e}")
-                time.sleep(60)
+                print(f"⚠️ Error en bucle: {e}")
+                time.sleep(10)
                 
     except KeyboardInterrupt:
         print("🛑 Bot apagado")
-    except Exception as e:
-        print(f"❌ Error crítico: {e}")
 
 if __name__ == "__main__":
     main()
+    
